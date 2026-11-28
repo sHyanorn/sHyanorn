@@ -1,6 +1,6 @@
 # Aaron Yang
 
-Algorithm engineering and server-side systems, with backend development next to them. Each project below ships its tests in its repository, with its decision log or its pre-registration, and every number on [my site](https://shyanorn.github.io/) traces back to a project repository.
+Algorithm engineering and server-side systems in Go. Each project below ships its tests in its repository, with its decision log or its pre-registration, and every number on [my site](https://shyanorn.github.io/) traces back to a project repository.
 
 ### Algorithms
 
@@ -12,14 +12,15 @@ Algorithm engineering and server-side systems, with backend development next to 
   BM25 and dense retrieval in Go. BM25, exact dense search and fusion are each accepted against a number that Pyserini publishes for BEIR. BM25 equals the published nDCG@10 and Recall@100 to four decimals on six datasets. BGE-base with exact search is within 0.0006 in nDCG@10 on all six, and within 0.0004 on all but TREC-COVID.
 - **[seqrec-lab](https://github.com/sHyanorn/seqrec-lab)** · [page](https://shyanorn.github.io/projects/seqrec-lab/)
   A pre-registered study of Transformer sequential recommenders, SASRec, BERT4Rec and gSASRec, with equal tuning budgets, five to ten seeds per arm and full-ranking evaluation on one rented consumer GPU. On MovieLens-1M, Video_Games and Steam, SASRec with full cross-entropy is ahead of BERT4Rec and gSASRec, and SASRec with BCE and one negative trails it by more than 2%. MovieLens-1M's test targets had been read for anchor checks before its final runs. MovieLens-20M has no results yet.
+- **[uplift-checks](https://github.com/sHyanorn/uplift-checks)** (in progress)
+  A pre-registered study of how uplift models are compared, on Criteo Uplift v2.1, Lazada and Hillstrom. On Lazada and Hillstrom, paired intervals separate none of the 36 pairs of nine tuned models, and each deep model, as implemented here, is "undecided" against the best non-deep one. Criteo has not been run.
 
-### Server-side systems
+### Systems
 
 - **[recserve](https://github.com/sHyanorn/recserve)** · [page](https://shyanorn.github.io/projects/recserve/)
   A recommendation serving system in Go: retrieval, features, ranking and rerank behind one HTTP API, with the item vectors on gRPC shard replicas. In kind at 100 requests/s, through rolling restarts of the gateways and of the replicas and a bundle swap, no response failed or was degraded, with stage budgets of 100 ms.
-
-### Backend systems
-
+- **[vecindex](https://github.com/sHyanorn/vecindex)**
+  recserve's HNSW index as a Go module: approximate nearest neighbor search by float32 inner product, with AVX2 dot-product kernels. A hash test pins the graph file and the search results of one configuration on amd64, with and without AVX2, and on arm64.
 - **[matching-engine](https://github.com/sHyanorn/matching-engine)** · [page](https://shyanorn.github.io/projects/matching-engine/)
   A Go limit order book with a write-ahead command log and open-loop load testing. The matching core runs 6.25M to 8.88M commands/s on one symbol on a noisy cloud VM, and p99 is 1.76 ms at 10k requests/s and 41.1 ms at 50k, near saturation.
 
