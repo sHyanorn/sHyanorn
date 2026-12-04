@@ -1,6 +1,6 @@
 # Aaron Yang
 
-Recommendation and search algorithms, and backend systems in Go. Each project below ships its tests in its repository, with its decision log or its pre-registration, and every number on [my site](https://shyanorn.github.io/) traces back to a project repository.
+Recommendation and search algorithms, and backend systems in Go and C++. Each project below ships its tests in its repository, with its decision log or its pre-registration, and every number on [my site](https://shyanorn.github.io/) traces back to a project repository.
 
 ### Recommendation and search
 
@@ -15,10 +15,12 @@ Recommendation and search algorithms, and backend systems in Go. Each project be
 - **[vecindex](https://github.com/sHyanorn/vecindex)**
   An HNSW index in Go, imported by retrieval-lab, which measures recall@10 of 0.9265 at ef 40 against exact search on FiQA, with one graph. A hash test checks, on one configuration, that its float32 search and file format are unchanged bit for bit since v0.1.0, on amd64 and arm64.
 
-### Backend in Go
+### Backend in Go and C++
 
 - **[matching-engine](https://github.com/sHyanorn/matching-engine)** · [page](https://shyanorn.github.io/projects/matching-engine/)
   A limit order book matching engine in Go with a write-ahead command log: 6.25M to 8.88M commands/s in the matching core on one symbol, and p99 of 1.8 ms from order to trade push at 10k requests/s, on 4 vCPU cloud VMs. A test that kills the engine under load finds no acknowledged command lost.
+- **[itch-l3](https://github.com/sHyanorn/itch-l3)** · [page](https://shyanorn.github.io/projects/itch-l3/)
+  A C++20 library and program (v1.0.0) that rebuilds the order-by-order book of every symbol from a day of Nasdaq TotalView-ITCH 5.0. On a held-out day, 423,285,709 messages of the main market, every criterion written before the day was decoded was met: all 8,415,610 Order Executed messages named a live order at the best price of its side, and for ten symbols the top five levels agreed with two open-source implementations after every order message. One thread rebuilt the book at 7.30M messages/s on a laptop, decompression not counted; on one rented container and the main file of 2019-12-30, charles-cooper/itch-order-book, which keeps no queue of orders, ran 2.9 times as fast, and itch-l3 was level with groovg/itch-book.
 
 ### Evaluation checks
 
