@@ -24,8 +24,8 @@ Recommendation and search algorithms, and backend systems in Go. Each project be
 
 - **[ope-checks](https://github.com/sHyanorn/ope-checks)** · [page](https://shyanorn.github.io/projects/ope-checks/)
   Pre-registered re-checks of published off-policy evaluation results on the Open Bandit Dataset. On the two confirmatory campaigns, the IPS estimate of Thompson sampling under its published prior, pooled over both, is 0.974 (0.915 to 1.036) of the on-policy click rate: no shortfall shown. A re-scoring reproduces two published estimator comparisons. One published claim, that the estimator BLUE "remains unbiased" on the Men's campaign, is contradicted at the full size of the data, with ten-minute blocks resampled and the reward model and the target fixed; the asymptotic claim is not tested.
-- **[uplift-checks](https://github.com/sHyanorn/uplift-checks)** (in progress)
-  A pre-registered comparison of uplift models on Criteo Uplift v2.1, Lazada and Hillstrom. On Lazada and Hillstrom, simultaneous paired intervals separate none of the 36 pairs of nine tuned models; Criteo has not been run.
+- **[uplift-checks](https://github.com/sHyanorn/uplift-checks)**
+  A pre-registered comparison of uplift models on Criteo Uplift v2.1, Lazada and Hillstrom. Simultaneous paired intervals separate 10 of the 36 pairs of nine tuned models on Criteo's 4,195,534 test rows (`visit`), and none on Lazada or Hillstrom; each deep model, as implemented here, is undecided against the best non-deep one on all three.
 
 ### Earlier
 
