@@ -2,7 +2,7 @@
 
 I build recommendation and search systems, and tools for market data, in Go, Python and C++. These four are ready to use. Each result links to its source.
 
-**[recserve](https://github.com/sHyanorn/recserve)** recommends items to a shop's customers from the shop's own orders. On a supermarket's past orders, customers who came back within four weeks bought [31 of every 100 items it picked](https://github.com/sHyanorn/recserve/blob/main/bench-results/rankers/own-lists.md), mostly things they had bought before. The best sellers got 19 and BM25, a standard method, 26. A simple list of each customer's own purchases, weighted by how often an item is bought again, also got 31.
+**[recserve](https://github.com/sHyanorn/recserve)** recommends items to a shop's customers from the shop's own orders. On a supermarket's past orders, customers who came back within four weeks bought [31 of every 100 items it picked](https://github.com/sHyanorn/recserve/blob/main/docs/BENCHMARKS.md#the-lists-of-060-on-orders-nobody-had-read-2026-12-28), mostly things they had bought before. The best sellers got 19 and BM25, a standard method, 26. A simple list of each customer's own purchases, weighted by how often an item is bought again, also got 31.
 [Start from an export of your orders](https://github.com/sHyanorn/recserve#your-own-data)
 
 **[vecindex](https://github.com/sHyanorn/vecindex)** finds the nearest vectors inside a Go program, without a server or cgo. It is about as fast as the C++ library hnswlib: [0.80 to 1.61 times](https://github.com/sHyanorn/vecindex#speed-and-recall) its queries per second on four public datasets, at recall 0.90 and 0.95 on one thread.
